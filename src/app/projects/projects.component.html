@@ -1,0 +1,45 @@
+<app-header></app-header>
+
+<main class="gallery container">
+  <header class="page-intro">
+    <h1 class="section-title">Our {{ category }} Projects</h1>
+    <p>{{ intro[category] }}</p>
+  </header>
+
+  <mat-tab-group *ngIf="hasProjects; else empty"
+                 [mat-stretch-tabs]="false"
+                 mat-align-tabs="center"
+                 animationDuration="0ms">
+
+    <mat-tab *ngFor="let sub of groups | keyvalue: keepOrder" [label]="sub.key">
+      <div class="grid">
+
+        <a class="card"
+           *ngFor="let project of sub.value"
+           [routerLink]="['/', (project.category | lowercase), project.id]">
+
+          <img *ngIf="project.gallery.length; else noImage"
+               [src]="project.gallery[0]"
+               [alt]="project.title + ', ' + (project.place | titlecase)"
+               loading="lazy" />
+
+          <ng-template #noImage>
+            <div class="no-image"><mat-icon>image</mat-icon></div>
+          </ng-template>
+
+          <div class="info">
+            <h3>{{ project.title }}</h3>
+            <span class="place">
+              <mat-icon>place</mat-icon>{{ project.place | titlecase }}
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+
+  <ng-template #empty>
+    <p class="empty">No projects to show yet.</p>
+  </ng-template>
+</main>

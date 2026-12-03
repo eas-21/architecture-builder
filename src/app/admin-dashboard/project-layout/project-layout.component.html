@@ -1,0 +1,102 @@
+<div class="page">
+  <mat-card class="project-card">
+    <mat-card-header>
+      <mat-card-title>Project Details</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="projectForm" (ngSubmit)="onSave()">
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Project Name</mat-label>
+            <input matInput formControlName="title">
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="place">
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              <mat-option value="Architecture">Architecture</mat-option>
+              <mat-option value="Interior">Interior</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Subcategory</mat-label>
+            <mat-select formControlName="subcategory">
+              <mat-option value="Cultural">Cultural</mat-option>
+              <mat-option value="Hospitality">Hospitality</mat-option>
+              <mat-option value="Office">Office</mat-option>
+              <mat-option value="Gated community">Gated Community</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Client</mat-label>
+            <input matInput formControlName="client">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Area (sq.ft)</mat-label>
+            <input matInput type="number" formControlName="area">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Year</mat-label>
+            <input matInput type="number" formControlName="dateofCompletion">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Project Status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="Ongoing">Ongoing</mat-option>
+              <mat-option value="Completed">Completed</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field class="span-2" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Video URL Link</mat-label>
+            <input matInput formControlName="video">
+          </mat-form-field>
+          <mat-error *ngIf="projectForm.controls.video.hasError('youtube')">Enter a YouTube link</mat-error>
+          <mat-form-field class="span-2" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Description</mat-label>
+            <textarea matInput rows="5" formControlName="content"></textarea>
+          </mat-form-field>
+        </div>
+
+        <!-- Upload -->
+        <div class="upload-box"
+             (dragover)="$event.preventDefault()"
+             (drop)="onDrop($event)">
+          <mat-icon>cloud_upload</mat-icon>
+          <p>Drag and drop images here, or</p>
+          <input type="file" multiple accept="image/*" hidden
+                 #fileInput (change)="onFilesSelected($event)">
+          <button mat-stroked-button type="button" class="upload-btn"
+                  (click)="fileInput.click()">
+            Browse Images
+          </button>
+        </div>
+
+        <div class="gallery-grid" *ngIf="imagePreviews.length">
+          <div class="image-card" *ngFor="let image of imagePreviews; let i = index">
+            <img [src]="image" alt="Project image {{ i + 1 }}">
+            <button class="delete-btn" type="button"
+                    aria-label="Delete image" (click)="removeImage(i)">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button mat-stroked-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-raised-button type="submit" class="save-btn">Save Project</button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

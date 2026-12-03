@@ -1,0 +1,26 @@
+<header class="header">
+  <nav class="nav-container">
+    <div class="logo">
+      <a routerLink="/">Sendoor Architect</a>
+    </div>
+
+    <!-- type="button" prevents accidental page-refresh triggers on some mobile platforms -->
+    <button type="button"
+            class="menu-toggle"
+            (click)="toggleMenu()"
+            [attr.aria-expanded]="isMenuOpen()"
+            aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <!-- Evaluating the signal reactively with () -->
+    <ul class="nav-links" [class.active]="isMenuOpen()">
+      <li><a routerLink="/"  routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+      <li><a routerLink="/about"  routerLinkActive="active-link">About</a></li>
+      <li><a routerLink="/architecture"  routerLinkActive="active-link">Architecture</a></li>
+      <li><a routerLink="/interior"  routerLinkActive="active-link">Interior</a></li>
+      <li><a routerLink="/contact"  routerLinkActive="active-link">Contact</a></li>
+      <li><a routerLink="/login"  routerLinkActive="active-link">Login</a></li>
+    </ul>
+  </nav>
+</header>

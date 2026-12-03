@@ -1,0 +1,312 @@
+.hero {
+  height: 100vh;
+  background: url('/images/img2.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.hero-content button {
+  background-color: rgba(255, 255, 255, 0.1); /* Soft glaze that reveals the image underneath */
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF; /* Crisp white frame */
+  padding: 12px 26px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  backdrop-filter: blur(5px); /* Smoothly diffuses the background details for text clarity */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.hero-content button:hover {
+  background-color: #FFFFFF;
+  color: #1A1A1A;      /* Deepens slightly on hover */
+}
+.bg-gray {
+  background-color: #f6f7f8;
+  margin: 50px auto;
+}
+.font-40 {
+  font-size: 40px;
+  line-height: 46px;
+  color:black;
+}
+.font-30 {
+  margin-bottom: 10px;
+  font-weight: 300;
+  font-size: 30px;
+  color: black;
+}
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+  color: white;
+  text-transform:uppercase;
+}
+.welcome-content {
+  width: 90%;
+ 
+  justify-content:center;
+  margin:50px auto;
+}
+.text-orange {
+  color: #ff6b00; 
+}
+.row {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--bs-gutter-y));
+  margin-right: calc(-.5 * var(--bs-gutter-x));
+  margin-left: calc(-.5 * var(--bs-gutter-x));
+}
+//swiper-container {
+//  width: 100%;
+//  height: 100vh;
+//}
+
+//swiper-slide {
+//  position: relative;
+//  overflow: hidden;
+//}
+
+//swiper-slide img {
+//  width: 100%;
+//  height: 100%;
+//  object-fit: cover;
+//}
+/* app.component.css */
+/* 1. Force the custom element container to have a strict visible height */
+/* app.component.css */
+
+/* 1. Establish a rigid, fixed block height for the entire swiper boundary */
+swiper-container {
+  display: block;
+  width: 100%;
+  height: 450px; /* 👈 Set this to whatever height fits your design (e.g., 350px, 400px, 500px) */
+  margin: 0 auto;
+  box-sizing: border-box;
+  /* 🎨 1. Change the arrow icon color */
+  --swiper-navigation-color: #ffffff;
+  /* 🔍 2. Change the sizing of the arrow icons (Optional) */
+  --swiper-navigation-size: 28px;
+  /* 🛠️ 3. Change pagination dot colors while you're at it (Optional) */
+  --swiper-pagination-color: #ffffff; /* Active dot color */
+  --swiper-pagination-bullet-inactive-color: #888888; /* Inactive dot color */
+  --swiper-pagination-bullet-inactive-opacity: 0.6;
+}
+
+/* 2. Force every single slide container to inherit that exact parent height */
+swiper-slide {
+  width: 100%;
+  height: 100% !important;
+  position: relative; //required so absolute children position themselves correctly inside the slide */
+  overflow: hidden; /* Cleanly cuts off any overlapping image bits */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px; /* Optional: smooth corners */
+}
+
+/* 3. Force the mismatched images to conform neatly */
+swiper-slide img {
+  width: 100% !important;
+  height: 100% !important;
+
+  /* CRUCIAL: Treats the image file like a CSS background-image. 
+     It crops the overflow evenly without compressing, squeezing, or skewing your image. */
+  object-fit: cover;
+  /* Centers the focus point of the photo so faces or key subjects stay in frame */
+  object-position: center;
+  display: block;
+}
+/* --- New Text Overlay Styles --- */
+.slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Creates a smooth dark fade starting from the middle down to the bottom */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  /* Flexbox settings to align text to the bottom left corner */
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.overlay-content {
+  color: #ffffff;
+  font-family: sans-serif;
+  max-width: 500px;
+}
+
+.overlay-content h3 {
+  font-size: 28px;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5); /* extra pop for clarity */
+}
+
+.overlay-content p {
+  font-size: 16px;
+  margin: 0 0 20px 0;
+  color: #e0e0e0;
+}
+
+.overlay-btn {
+  padding: 10px 20px;
+  background-color: #ffffff;
+  color: #333333;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+a.overlay-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.overlay-btn:hover {
+  background-color: #f0f0f0;
+}
+.container {
+  display: flex;
+  align-items: center; /* Centers items vertically */
+  gap: 15px; /* Space between image and text */
+}
+
+.rounded-img {
+  width: 100px; /* Adjust size */
+  height: 100px;
+  border-radius: 50%; /* Makes image circular */
+  object-fit: cover; /* Ensures image isn't stretched */
+}
+
+.text-side {
+  display: flex;
+  flex-direction: column; /* Stacks text vertically next to image */
+}
+
+.text-content {
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  color: white;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+/* Animation triggered on active slide */
+swiper-slide.swiper-slide-active .text-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s; /* Delays text until image loads */
+}
+
+.text-content h2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+.grid-container {
+  display: grid;
+  /* This creates columns that are a minimum of 300px, but can grow to 1fr. 
+     'auto-fit' ensures the number of columns adjusts to fit the available space. */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px; /* Adds space between columns and rows */
+}
+
+/* Basic styling for visualization */
+.item {
+  //background-color: #f0f0f0;
+  padding: 20px;
+  //border: 1px solid #ccc;
+ 
+}
+@media (max-width: 600px) {
+  .slider-container {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .slider-container swiper-container,
+  .slider-container swiper-slide {
+    height: 100%;
+  }
+
+  .slider-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .slide-overlay {
+    padding: 0 16px 36px;
+  }
+  /* wherever the 80px left space is set */
+  .overlay-content h3 {
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+
+  .overlay-content p {
+    font-size: 14px;
+    margin: 0 0 12px;
+  }
+
+  a.overlay-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+    text-decoration: none;
+  }
+}
+
+.overlay-content .place::before {
+  content: ' · ';
+}
+
+@media (max-width: 600px) {
+  .overlay-content p span {
+    display: block;
+  }
+
+  .overlay-content .place::before {
+    content: none;
+  }
+}
+
+swiper-container {
+  --swiper-navigation-size: 22px;
+}
+@media (max-width: 600px) {
+  swiper-container::part(button-prev),
+  swiper-container::part(button-next) {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .slider-container {
+    aspect-ratio: auto;
+    height: calc(100svh - 64px);
+  }
+}

@@ -1,0 +1,133 @@
+<app-header></app-header>
+
+<main class="detail container" *ngIf="project; else notFound">
+
+  <a class="back" [routerLink]="backLink">
+    <mat-icon>arrow_back</mat-icon> Back to {{ project.category }}
+  </a>
+
+  <header class="intro">
+    <h1 class="section-title">{{ project.title }}</h1>
+    <p class="meta-line">
+      <mat-icon>place</mat-icon>{{ project.place | titlecase }}
+      <span class="dot" aria-hidden="true">·</span>
+      {{ project.subcategory }}
+    </p>
+  </header>
+
+  <!-- Gallery -->
+  <section class="gallery" *ngIf="project.gallery.length" aria-label="Project photos">
+    <button type="button" class="main-image" (click)="openLightbox(activeIndex)"
+            aria-label="View this photo full screen">
+      <img [src]="project.gallery[activeIndex]"
+           [alt]="project.title + ', photo ' + (activeIndex + 1)" />
+      <span class="zoom" aria-hidden="true"><mat-icon>zoom_in</mat-icon></span>
+    </button>
+
+    <div class="thumbs" *ngIf="project.gallery.length > 1">
+      <button type="button" class="thumb"
+              *ngFor="let img of project.gallery; let i = index"
+              [class.active]="i === activeIndex"
+              [attr.aria-label]="'Show photo ' + (i + 1)"
+              [attr.aria-current]="i === activeIndex ? 'true' : null"
+              (click)="activeIndex = i">
+        <img [src]="img" alt="" loading="lazy" />
+      </button>
+    </div>
+  </section>
+
+  <!-- Description and facts -->
+  <section class="body">
+    <div class="description">
+      <h2>About this project</h2>
+      <p>{{ project.content }}</p>
+    </div>
+
+    <aside class="facts" aria-label="Project details">
+      <h2>Project details</h2>
+      <ul>
+        <li>
+          <mat-icon>place</mat-icon>
+          <span class="label">Location</span>
+          <span class="value">{{ project.place | titlecase }}</span>
+        </li>
+        <li>
+          <mat-icon>event</mat-icon>
+          <span class="label">Completed</span>
+          <span class="value">{{ project.dateofCompletion }}</span>
+        </li>
+        <li *ngIf="areaLabel">
+          <mat-icon>square_foot</mat-icon>
+          <span class="label">Area</span>
+          <span class="value">{{ areaLabel }}</span>
+        </li>
+        <li>
+          <mat-icon>task_alt</mat-icon>
+          <span class="label">Status</span>
+          <span class="value"><span class="chip" [ngClass]="statusClass">{{ project.status }}</span></span>
+        </li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- Video: only when the project has one -->
+  <section class="video" *ngIf="safeVideoUrl">
+    <h2 class="section-title small">Walkthrough video</h2>
+    <div class="video-frame">
+      <iframe [src]="safeVideoUrl"
+              [title]="project.title + ' walkthrough video'"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Previous / next project in the same category -->
+  <nav class="pager" *ngIf="previous || next" aria-label="More projects">
+    <a *ngIf="previous" class="pager-link" [routerLink]="['/project', previous.id]">
+      <mat-icon>arrow_back</mat-icon>
+      <span><small>Previous</small>{{ previous.title }}</span>
+    </a>
+
+    <a *ngIf="next" class="pager-link next" [routerLink]="['/project', next.id]">
+      <span><small>Next</small>{{ next.title }}</span>
+      <mat-icon>arrow_forward</mat-icon>
+    </a>
+  </nav>
+
+  <!-- Lightbox -->
+  <div class="lightbox" *ngIf="selectedImageIndex !== null"
+       role="dialog" aria-modal="true" aria-label="Photo viewer"
+       (click)="closeLightbox()">
+
+    <button type="button" class="lb-btn close" aria-label="Close" (click)="closeLightbox()">
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <img class="lightbox-img"
+         [src]="project.gallery[selectedImageIndex]"
+         [alt]="project.title + ', photo ' + (selectedImageIndex + 1)"
+         (click)="$event.stopPropagation()" />
+
+    <ng-container *ngIf="project.gallery.length > 1">
+      <button type="button" class="lb-btn prev" aria-label="Previous photo"
+              (click)="prevImage(); $event.stopPropagation()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button type="button" class="lb-btn next" aria-label="Next photo"
+              (click)="nextImage(); $event.stopPropagation()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+      <span class="counter">{{ selectedImageIndex + 1 }} / {{ project.gallery.length }}</span>
+    </ng-container>
+  </div>
+</main>
+
+<ng-template #notFound>
+  <main class="detail container not-found">
+    <h1 class="section-title">Project not found</h1>
+    <p>That project doesn’t exist or may have been removed.</p>
+    <a routerLink="/architecture" class="btn">See our projects</a>
+  </main>
+</ng-template>

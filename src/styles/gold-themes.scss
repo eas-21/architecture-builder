@@ -1,0 +1,13 @@
+@use '@angular/material' as mat;
+
+// Define your custom palettes
+$gold-primary: mat.define-palette(mat.amber-palette, 700, 500, 900);
+$gold-accent: mat.define-palette(mat.yellow-palette, A200, A100, A400);
+$gold-warn: mat.define-palette(mat.red-palette);
+
+// Create the theme object
+$gold-theme: mat.define-light-theme(( color: ( primary: $gold-primary, accent: $gold-accent, warn: $gold-warn, ), typography: mat.define-typography-config(), ));
+
+// Apply the theme to all components
+@include mat.all-component-themes(gold-theme);
+

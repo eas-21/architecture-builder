@@ -1,0 +1,55 @@
+<app-header></app-header>
+
+<main class="login container">
+  <div class="card">
+
+    <section class="form-panel" aria-labelledby="login-title">
+      <h1 id="login-title" class="section-title">Admin login</h1>
+      <p class="sub">Sign in to manage your projects, clients and vendors.</p>
+
+      <p class="status failure" *ngIf="errorMessage()" role="alert">{{ errorMessage() }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" formControlName="email"
+                 autocomplete="username" placeholder="you@example.com"
+                 [attr.aria-invalid]="invalid('email') ? 'true' : null" />
+          <span class="error" *ngIf="invalid('email')">Please enter a valid email address.</span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" [type]="showPassword() ? 'text' : 'password'"
+                   formControlName="password" autocomplete="current-password"
+                   placeholder="Your password"
+                   [attr.aria-invalid]="invalid('password') ? 'true' : null" />
+            <button type="button" class="eye"
+                    (click)="toggleShowPassword()"
+                    [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                    [attr.aria-pressed]="showPassword()">
+              <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </div>
+          <span class="error" *ngIf="invalid('password')">Please enter your password.</span>
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" formControlName="rememberMe" />
+          Remember my email
+        </label>
+
+        <button type="submit" class="btn-submit" [disabled]="submitting()">
+          {{ submitting() ? 'Signing in…' : 'Log in' }}
+        </button>
+      </form>
+    </section>
+
+    <aside class="art" aria-hidden="true">
+      <img src="images/login/login-shape-5.png" alt="" />
+    </aside>
+
+  </div>
+</main>

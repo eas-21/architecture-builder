@@ -1,0 +1,126 @@
+<app-header></app-header>
+
+<!-- Hero -->
+<section class="about-hero container">
+  <div class="hero-text">
+    <p class="welcome">Welcome</p>
+    <h1>We are <span class="accent">creative</span> building design company</h1>
+    <p class="lead">
+      At Sendoor, we believe architecture is more than just building structures — it’s about creating spaces that
+      inspire, endure, and elevate everyday life. Founded with a vision to blend creativity and functionality, we have
+      grown into a trusted name in architecture and construction. From residential homes to commercial complexes, our
+      journey has been defined by innovation, precision, and a commitment to excellence.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/architecture" class="btn btn-primary">View our projects</a>
+      <a routerLink="/contact" class="btn btn-outline">Contact us</a>
+    </div>
+  </div>
+
+  <swiper-container class="hero-swiper"
+                    loop="true"
+                    grab-cursor="true"
+                    autoplay="true"
+                    autoplay-delay="3500"
+                    pagination="true"
+                    pagination-clickable="true">
+    <swiper-slide><img src="images/img1.jpg" alt="Interior designed by Sendoor, living room" loading="lazy" /></swiper-slide>
+    <swiper-slide><img src="images/img2.jpg" alt="Interior designed by Sendoor, bedroom" loading="lazy" /></swiper-slide>
+    <swiper-slide><img src="images/img3.jpg" alt="Interior designed by Sendoor, kitchen" loading="lazy" /></swiper-slide>
+  </swiper-container>
+</section>
+
+<!-- Our story -->
+<section class="story">
+  <div class="story-card">
+    <img class="story-img" src="images/others/founder.png" alt="Sendoor Consulting" loading="lazy" />
+
+    <div class="story-text">
+      <h2 class="section-title left">Our story</h2>
+      <p>
+        Founded with a vision to blend creativity and functionality, Sendoor Consulting has grown into a trusted name
+        in architecture and construction. Our journey is defined by innovation, precision, and a commitment to
+        excellence.
+      </p>
+      <p>
+        We believe every project is unique. Our approach combines modern design principles with timeless
+        craftsmanship, ensuring that each space tells its own story.
+      </p>
+      <a routerLink="/architecture" class="btn btn-primary">See our work</a>
+    </div>
+  </div>
+</section>
+
+<!-- Why choose us -->
+<section class="features features-cream">
+  <h2 class="section-title">Why choose us</h2>
+
+  <div class="feature-grid container">
+    <article class="feature-card" *ngFor="let reason of reasons">
+      <span class="icon"><mat-icon>{{ reason.icon }}</mat-icon></span>
+      <h3>{{ reason.title }}</h3>
+      <p>{{ reason.description }}</p>
+    </article>
+  </div>
+</section>
+
+<!-- What we do -->
+<section class="features features-pale">
+  <h2 class="section-title">What we do</h2>
+
+  <div class="feature-grid container">
+    <article class="feature-card service" *ngFor="let service of services">
+      <span class="icon ring"><mat-icon>{{ service.icon }}</mat-icon></span>
+      <h3>{{ service.title }}</h3>
+      <p>{{ service.description }}</p>
+    </article>
+  </div>
+</section>
+
+<!-- Video -->
+<section class="video-section">
+  <h2 class="section-title">Watch our walkthrough</h2>
+
+  <div class="video-frame">
+    <iframe [src]="safeSrc"
+            title="Sendoor project walkthrough video"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <h2 class="section-title">What our clients say</h2>
+
+  <swiper-container class="testimonial-swiper"
+                    [breakpoints]="breakpoints"
+                    navigation="true"
+                    pagination="true"
+                    pagination-clickable="true"
+                    loop="true"
+                    speed="500"
+                    autoplay="true"
+                    autoplay-delay="4000"
+                    autoplay-pause-on-mouse-enter="true"
+                    autoplay-disable-on-interaction="false">
+
+    <swiper-slide *ngFor="let t of testimonials">
+      <div class="testimonials-item">
+        <img class="testimonials-img" [src]="t.image" [alt]="'Photo of ' + t.name" loading="lazy" />
+        <h3 class="name">{{ t.name }}</h3>
+        <span class="job">{{ t.job }}</span>
+        <span class="project">{{ t.project }}</span>
+
+        <p class="quote">{{ t.quote }}</p>
+
+        <div class="rating" aria-label="5 out of 5 stars">
+          <i class="fa fa-star" *ngFor="let s of [1,2,3,4,5]"></i>
+        </div>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</section>

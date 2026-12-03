@@ -1,0 +1,69 @@
+<header class="top-bar">
+  <button mat-icon-button class="hamburger" *ngIf="isMobile"
+          (click)="sidenav.toggle()" aria-label="Toggle menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="app-title">Sendoor Architect</span>
+  <span class="spacer"></span>
+
+  <button mat-icon-button routerLink="/logout" aria-label="Logout">
+    <mat-icon>logout</mat-icon>
+  </button>
+</header>
+<mat-sidenav-container>
+  <mat-sidenav #sidenav
+               class="sidenav"
+               [mode]="isMobile ? 'over' : 'side'"
+               [opened]="!isMobile">
+    <div class="side-panel">
+
+      <div class="user-card">
+        <div class="avatar-wrap">
+          <img class="user-avatar" src="images/others/face4.jpg" alt="Saran" />
+          <span class="online-dot"></span>
+        </div>
+        <h3 class="user-name">Saran</h3>
+        <span class="user-role">Admin</span>
+      </div>
+
+      <p class="section-label">Menu</p>
+
+      <nav class="side-nav">
+        <a class="nav-item" routerLink="/dashboard" routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }" (click)="isMobile && sidenav.close()">
+          <mat-icon>dashboard</mat-icon>
+          <span>Overview</span>
+        </a>
+
+        <a class="nav-item" routerLink="/dashboard/projects" routerLinkActive="active"
+           (click)="isMobile && sidenav.close()">
+          <mat-icon>folder_open</mat-icon>
+          <span>Projects</span>
+        </a>
+
+        <a class="nav-item" routerLink="/dashboard/client" routerLinkActive="active">
+          <mat-icon>groups</mat-icon>
+          <span>Clients</span>
+        </a>
+
+        <a class="nav-item" routerLink="/dashboard/vendors" routerLinkActive="active">
+          <mat-icon>storefront</mat-icon>
+          <span>Vendor</span>
+        </a>
+      </nav>
+
+      <!--<div class="side-footer">
+        <button class="nav-item logout" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </div>-->
+
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
